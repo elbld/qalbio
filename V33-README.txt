@@ -1,0 +1,1 @@
+V33: Admin settings preserve auto_publish; daily successful target 1–12. Ad slots hidden by default. Private ad config supports HTTPS image and destination. Google AdSense loader intentionally not active: add publisher/units and consent integration after account approval. Contact details must be supplied before public launch. No database changes.

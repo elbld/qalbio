@@ -1,0 +1,6 @@
+V33.1 ADS MANAGER PRO
+1. Run V33.1-ADS-SETUP.sql once in Supabase SQL Editor. Existing production and content tables are untouched. Uses existing qalbio_is_admin() and qalbio-media bucket.
+2. Install qalbio folder, start local server, log in and open إدارة الإعلانات.
+3. Commercial images must be JPEG/PNG/WebP up to 1MB; uploads are public media. Ads default disabled. Start/end interpreted in device timezone. Latest active ad per placement is shown on page load, side placement desktop only. Delete removes ad record, not stored media.
+4. AdSense publisher/unit identifiers are stored for future integration; no Google script or consent flow is enabled. No view/click analytics yet. Do not upload test ads to a live site without authorization. Test using local site and disable test ad afterwards.
+5. SQL and live database permission tests still required. Contact details remain pending from V33.

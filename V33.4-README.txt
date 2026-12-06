@@ -1,0 +1,4 @@
+V33.4 — Home ad layout fix
+Visible home ad reserves its own row; category overlap is retained only when the ad is hidden.
+No database or production engine changes.
+Suggested source dimensions: 1200 x 300 pixels; other aspect ratios are contained, not cropped.

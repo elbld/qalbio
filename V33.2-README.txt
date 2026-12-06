@@ -1,0 +1,1 @@
+V33.2: admin tabs, live campaign counts, safe AdSense ID extraction, ads.txt download, verification meta copy, placement map. No SQL change. Google ads not enabled; no impression/click tracking yet. Existing campaign serving unchanged.
