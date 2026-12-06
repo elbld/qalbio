@@ -1,3 +1,24 @@
 DirectoryIndex index.php index.html
+
+Options -Indexes
+ServerSignature Off
+
 RewriteEngine On
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Protect sensitive files
+<FilesMatch "(^\.|\.env$|\.sql$|\.log$|\.bak$|\.zip$|\.key$|\.pem$|\.txt$)">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(robots|ads)\.txt$">
+    Require all granted
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
