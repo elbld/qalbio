@@ -4,6 +4,8 @@ Options -Indexes
 ServerSignature Off
 
 RewriteEngine On
+RewriteRule (^|/)\.git(/|$) - [F,L,NC]
+RewriteRule ^qalbio-reference-test\.html$ - [F,L,NC]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
 # Protect sensitive files
@@ -21,6 +23,8 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-</IfModule><IfModule mod_headers.c>
+</IfModule>
+
+<IfModule mod_headers.c>
     Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://zuvacdzcqvtbtyvzipvj.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self';"
 </IfModule>
