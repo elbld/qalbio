@@ -1,1 +1,54 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اتصل بنا | قلبيو</title><meta name="description" content="اتصل بنا — مجلة قلبيو العربية"><link rel="canonical" href="https://qalbio.com/contact.html"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/monetization.css"><link rel="icon" type="image/svg+xml" href="/favicon.svg"></head><body><header class="wrap"><a class="brand" href="/">QALBIO</a></header><main class="legal-page"><a href="/">العودة للرئيسية</a><h1>اتصل بنا</h1><p>نرحب بملاحظات القراء واقتراحاتهم، وطلبات تصحيح المحتوى والاستفسارات عن الإعلانات التجارية.</p><p>قناة التواصل الرسمية لم تُفعّل بعد. ستُضاف بيانات التواصل المعتمدة قبل الإطلاق العام.</p></main><footer><div class="wrap foot"><nav class="official-links" aria-label="صفحات الموقع"><a href="/about.html">من نحن</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">شروط الاستخدام</a><a href="/contact.html">اتصل بنا</a></nav></div></footer></body></html>
+<!doctype html><html lang="ar" dir="rtl"><head>
+<!-- QALBIO Google Analytics -->
+<script>
+(function () {
+  function startAnalytics() {
+    if (window.qalbioAnalyticsStarted) return;
+    window.qalbioAnalyticsStarted = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments);};
+    gtag('js', new Date());
+    gtag('config', 'G-BZ78Q5NQY7', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BZ78Q5NQY7';
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    var consent = localStorage.getItem('qalbio_analytics_consent');
+    if (consent === 'yes') {
+      startAnalytics();
+      return;
+    }
+    if (consent === 'no') return;
+
+    var box = document.createElement('div');
+    box.dir = 'rtl';
+    box.style.cssText = 'position:fixed;bottom:16px;right:16px;left:16px;max-width:520px;background:#fff;color:#263b30;padding:18px;border-radius:16px;box-shadow:0 4px 30px #0002;z-index:99999;font:15px Arial;line-height:1.8';
+    box.innerHTML = '<strong>خصوصيتك تهمنا</strong><p>نستخدم إحصائيات الزيارات لتحسين تجربتك على موقع قلبيو.</p><button id="qa-yes" style="background:#42634b;color:white;border:0;padding:10px 20px;border-radius:8px;cursor:pointer">موافق</button> <button id="qa-no" style="background:#eee;border:0;padding:10px 20px;border-radius:8px;cursor:pointer">رفض</button> <a href="/privacy.html">الخصوصية</a>';
+    document.body.appendChild(box);
+
+    document.getElementById('qa-yes').onclick = function(){
+      localStorage.setItem('qalbio_analytics_consent','yes');
+      box.remove();
+      startAnalytics();
+    };
+
+    document.getElementById('qa-no').onclick = function(){
+      localStorage.setItem('qalbio_analytics_consent','no');
+      box.remove();
+    };
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- End QALBIO Google Analytics --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اتصل بنا | قلبيو</title><meta name="description" content="اتصل بنا — مجلة قلبيو العربية"><link rel="canonical" href="https://qalbio.com/contact.html"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/monetization.css"><link rel="icon" type="image/svg+xml" href="/favicon.svg"></head><body><header class="wrap"><a class="brand" href="/">QALBIO</a></header><main class="legal-page"><a href="/">العودة للرئيسية</a><h1>اتصل بنا</h1><p>نرحب بملاحظات القراء واقتراحاتهم، وطلبات تصحيح المحتوى والاستفسارات عن الإعلانات التجارية.</p><p>قناة التواصل الرسمية لم تُفعّل بعد. ستُضاف بيانات التواصل المعتمدة قبل الإطلاق العام.</p></main><footer><div class="wrap foot"><nav class="official-links" aria-label="صفحات الموقع"><a href="/about.html">من نحن</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">شروط الاستخدام</a><a href="/contact.html">اتصل بنا</a></nav></div></footer></body></html>
