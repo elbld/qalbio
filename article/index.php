@@ -13,6 +13,7 @@ $html=file_get_contents(__DIR__.'/index.html');
 if($row){
     $html=str_replace('<meta name="robots" content="noindex"><title>QALBIO | قراءة المقال</title>',qalbio_metadata($row,$id),$html);
     $html=str_replace('<h1 id="title"></h1>','<h1 id="title">'.qalbio_escape($row['title']).'</h1>',$html);
+    $html=str_replace('</h1>','</h1><p class="qarticle-author" style="font-size:0.9rem;color:#42634b;margin:0 0 16px">إعداد المحتوى: <a href="/about.html" style="color:inherit">قلبيو (QALBIO)</a></p>',$html);
     $images=qalbio_images($row); $cover=$images[0]??'';
     if($cover)$html=str_replace('<img id="image" class="article-cover" hidden>','<img id="image" class="article-cover" src="'.qalbio_escape($cover).'" alt="'.qalbio_escape($row['title']).'" decoding="async">',$html);
     $content=(string)($row['content']??'');

@@ -15,6 +15,7 @@ function qalbio_metadata(array $row, string $id): string {
     foreach (['twitter:card'=>'summary_large_image','twitter:title'=>$title,'twitter:description'=>$description,'twitter:image'=>$image] as $k=>$v) $tags .= '<meta name="'.$k.'" content="'.qalbio_escape($v).'">' . "\n";
     $tags .= '<meta name="robots" content="index,follow,max-image-preview:large">' . "\n";
     $schema=['@context'=>'https://schema.org','@type'=>in_array($row['type']??'', ['card','prayer'],true)?'CreativeWork':'Article','headline'=>$row['title']??$title,'description'=>$description,'url'=>$url,'mainEntityOfPage'=>$url,'inLanguage'=>$row['language']??'ar','publisher'=>['@type'=>'Organization','name'=>'QALBIO','url'=>'https://qalbio.com/']];
+    $schema['author']=['@type'=>'Organization','name'=>'QALBIO','url'=>'https://qalbio.com/about.html'];
     $images=qalbio_images($row);if($images)$schema['image']=$images;
     if(!empty($row['published_at']))$schema['datePublished']=$row['published_at'];
     $tags .= '<script type="application/ld+json">'.json_encode($schema,JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>';
