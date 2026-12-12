@@ -15,7 +15,25 @@ function drawCards(){const rows=items.filter(x=>['card','prayer'].includes(x.typ
 function drawMessages(){const rows=items.filter(x=>x.type==='message');const list=combine(rows,fallbackMessages,Infinity,localTitle);messages.replaceChildren(...list.slice(messagePage*3,messagePage*3+3).map(x=>{if(x instanceof Element)return x;const d=make('div','message'),a=make('a');a.href=link(x);a.append(make('h3','',x.title),make('p','',x.excerpt||''),make('span','','♡'));d.append(a);return d}));messageNav.hidden=list.length<=3;messagePrev.disabled=messagePage===0;messageNext.disabled=(messagePage+1)*3>=list.length}
 function selectCategory(value){cat=value;articlePage=0;all('.filters a').forEach(a=>a.classList.toggle('active',a.textContent.trim()===cat));render()}
 function bindFilter(a){a.onclick=e=>{e.preventDefault();selectCategory(a.textContent.trim())}}all('.filters a').forEach(bindFilter);search.oninput=()=>{articlePage=0;render()};search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#articles').scrollIntoView()}};all('header nav a').forEach(a=>{if(['العائلة','الحب','الحياة','المناسبات','الثقافة'].includes(a.textContent.trim()))a.addEventListener('click',()=>selectCategory(a.textContent.trim()))});all('[data-footer-filter]').forEach(a=>a.addEventListener('click',()=>selectCategory(a.dataset.footerFilter)));all('.article .save').forEach(b=>saveButton(b,b.closest('.article').querySelector('h3').textContent));
-async function load(){try{const rows=await Q.read('qalbio_content','select=id,title,excerpt,image_url,type,language,is_exclusive,published_at,qalbio_categories(name)&status=eq.published&language=eq.ar&order=published_at.desc.nullslast&limit=100');if(!Array.isArray(rows))throw Error('Invalid content');items=rows.filter(x=>x.id&&x.title);const filters=$('.filters');for(const c of new Set(items.filter(x=>x.type==='article').map(category))){if(!all('.filters a').some(a=>a.textContent.trim()===c)){const a=make('a','',c);a.href='#articles';bindFilter(a);filters.append(a)}}render();drawCards();drawMessages();const hero=$('.hero'),dots=$('.dots'),h=hero.querySelector('h1'),desc=hero.querySelector('.copy p'),cta=hero.querySelector('.copy a'),img=hero.querySelector('.photo');const initial={title:h.textContent,excerpt:desc.textContent,src:img.src,href:cta.getAttribute('href')};const slides=[initial,...items.filter(x=>x.type==='article'&&normalize(x.title)!==normalize(initial.title)).slice(0,3).map(x=>({title:x.title,excerpt:x.excerpt,src:image(x),href:link(x)}))];dots.replaceChildren(...slides.map((x,i)=>{const b=make('button');b.type='button';b.setAttribute('aria-label','عرض المقال '+(i+1));b.setAttribute('aria-current',String(i===0));b.onclick=()=>{heroIndex=i;h.textContent=x.title;desc.textContent=x.excerpt||'';img.src=x.src;cta.href=x.href;[...dots.children].forEach((k,j)=>k.setAttribute('aria-current',String(j===i)))};return b}));}catch(e){status.hidden=false;status.textContent='تعذر الاتصال بالمحتوى المباشر؛ تظهر معاينة التصميم الحالية.';console.warn('QALBIO preview:',e)}}render();drawCards();drawMessages();load();})();
+async function load(){try{const rows=[];
+const seenIds=new Set();
+const batchSize=100;
+let offset=0;
+while(true){
+    const batch=await Q.read(
+        'qalbio_content',
+        'select=id,title,excerpt,image_url,type,language,is_exclusive,published_at,qalbio_categories(name)&status=eq.published&language=eq.ar&order=published_at.desc.nullslast,id.desc&limit='+batchSize+'&offset='+offset
+    );
+    if(!Array.isArray(batch))throw Error('Invalid content batch');
+    for(const item of batch){
+        if(!seenIds.has(item.id)){
+            seenIds.add(item.id);
+            rows.push(item);
+        }
+    }
+    if(batch.length<batchSize)break;
+    offset+=batch.length;
+}if(!Array.isArray(rows))throw Error('Invalid content');items=rows.filter(x=>x.id&&x.title);const filters=$('.filters');for(const c of new Set(items.filter(x=>x.type==='article').map(category))){if(!all('.filters a').some(a=>a.textContent.trim()===c)){const a=make('a','',c);a.href='#articles';bindFilter(a);filters.append(a)}}render();drawCards();drawMessages();const hero=$('.hero'),dots=$('.dots'),h=hero.querySelector('h1'),desc=hero.querySelector('.copy p'),cta=hero.querySelector('.copy a'),img=hero.querySelector('.photo');const initial={title:h.textContent,excerpt:desc.textContent,src:img.src,href:cta.getAttribute('href')};const slides=[initial,...items.filter(x=>x.type==='article'&&normalize(x.title)!==normalize(initial.title)).slice(0,3).map(x=>({title:x.title,excerpt:x.excerpt,src:image(x),href:link(x)}))];dots.replaceChildren(...slides.map((x,i)=>{const b=make('button');b.type='button';b.setAttribute('aria-label','عرض المقال '+(i+1));b.setAttribute('aria-current',String(i===0));b.onclick=()=>{heroIndex=i;h.textContent=x.title;desc.textContent=x.excerpt||'';img.src=x.src;cta.href=x.href;[...dots.children].forEach((k,j)=>k.setAttribute('aria-current',String(j===i)))};return b}));}catch(e){status.hidden=false;status.textContent='تعذر الاتصال بالمحتوى المباشر؛ تظهر معاينة التصميم الحالية.';console.warn('QALBIO preview:',e)}}render();drawCards();drawMessages();load();})();
 /* QALBIO HERO AUTOPLAY V1 */
 (()=>{
     let paused = false;
