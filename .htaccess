@@ -18,7 +18,7 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
     Require all denied
 </FilesMatch>
 
-<FilesMatch "^(robots|ads)\.txt$">
+<FilesMatch "^(robots|ads|676a8f34fc4f4ea893e20600cdb50714)\.txt$">
     Require all granted
 </FilesMatch>
 
